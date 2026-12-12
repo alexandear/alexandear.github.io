@@ -50,6 +50,9 @@ menu:
     - name: "Blog"
       url: ""
       weight: 1
+    - name: "Open Source"
+      url: "open-source/"
+      weight: 2
     - name: "Courses"
       url: "courses/"
       weight: 3

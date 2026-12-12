@@ -2,3 +2,4 @@
 [codespell]
 quiet-level = 3
 check-filenames =
+ignore-words-list = decorder
