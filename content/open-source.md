@@ -5,6 +5,8 @@ subtitle: Projects I've ever contributed to
 
 See also [Appreciations](/appreciations/) for testimonials about these contributions.
 
+[![Ukraine Contributor Rank](https://gitranks.com/api/badge/v2/alexandear?ranking=c&context=country&type=position&meta=none&label=Ukraine+Contributor+Rank&cornerStyle=rounded&labelBgColor=%235c5c5c&valueBgColor=%232282c2)](https://gitranks.com/profile/alexandear)
+
 ## Google Go Git Repositories
 
 _links pointed to a log with my contributions_
