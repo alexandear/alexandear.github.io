@@ -56,7 +56,7 @@ jobs:
           echo "$RUNNER_TEMP/linkcheck" >> "$GITHUB_PATH"
       - name: Check for broken links
         run: |
-          hugo server --port 1313 &
+          hugo server --port 1313 --renderToMemory &
           curl -fs --retry 30 --retry-connrefused --retry-delay 1 -o /dev/null http://localhost:1313/
           linkcheck --skip-file .linkcheck-skip http://localhost:1313/
       - name: Upload artifact
