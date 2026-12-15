@@ -79,3 +79,13 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+      - name: Check live site has no localhost URLs
+        env:
+          PAGE_URL: ${{ steps.deployment.outputs.page_url }}
+        run: |
+          for path in "" sitemap.xml; do
+            if curl -fsS --retry 5 --retry-delay 5 "${PAGE_URL%/}/$path" | grep -q "localhost"; then
+              echo "::error::${PAGE_URL%/}/$path contains localhost URLs"
+              exit 1
+            fi
+          done
