@@ -89,3 +89,22 @@ jobs:
               exit 1
             fi
           done
+      - name: Check live site has correct social links
+        env:
+          PAGE_URL: ${{ steps.deployment.outputs.page_url }}
+        run: |
+          html=$(curl -fsS --retry 5 --retry-delay 5 "${PAGE_URL%/}/")
+          # Minified HTML may drop the quotes around href values.
+          for url in \
+            https://github.com/alexandear \
+            https://linkedin.com/in/alexandear \
+            https://www.strava.com/athletes/alexandear; do
+            if ! grep -qE "href=\"?${url}[\" >]" <<< "$html"; then
+              echo "::error::${PAGE_URL%/}/ is missing link $url"
+              exit 1
+            fi
+          done
+          if ! grep -qF "mailto:oleksandr.red%2bwebsite@gmail.com?subject=Hello%20from%20alexandear.github.io" <<< "$html"; then
+            echo "::error::${PAGE_URL%/}/ is missing the email link"
+            exit 1
+          fi
